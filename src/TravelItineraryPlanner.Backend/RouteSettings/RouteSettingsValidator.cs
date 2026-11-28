@@ -6,6 +6,18 @@ public static class RouteSettingsValidator
         decimal dayCount,
         IReadOnlyCollection<string> categoryIds)
     {
-        throw new NotImplementedException();
+        var errors = new List<RouteSettingsError>(2);
+
+        if (dayCount < 1m || dayCount > 14m || dayCount != decimal.Truncate(dayCount))
+        {
+            errors.Add(RouteSettingsError.InvalidDayCount);
+        }
+
+        if (categoryIds.Count == 0)
+        {
+            errors.Add(RouteSettingsError.MissingCategories);
+        }
+
+        return errors;
     }
 }
