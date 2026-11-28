@@ -76,6 +76,21 @@
 - Не использовать градиенты, неоновые эффекты, декоративные графики и эмодзи вместо иконок.
 - Не добавлять элементы функций, исключённых из MVP.
 
+
+### 1.7. Фирменный стиль и визуальная идентичность
+
+**Рабочее название:** Travel Itinerary Planner, короткая подпись в интерфейсе «Маршруты». Название бренда окончательно не утверждено.
+
+**Знак:** геометрический символ маршрута: две точки, соединённые плавной линией, и небольшой указатель направления. Он одинаково читается в навигации и иконке приложения. Текстовую подпись и знак использовать вместе на больших экранах; на узком экране достаточно знака с текстовым названием в заголовке.
+
+**Основная палитра:** тёмно-зелёный `#172D2B`, бирюзовый `#138A78`, тёплый песочный `#F2B66D`, фон `#F5F7F6`. Бирюза отвечает за основное действие; песочный используется для небольших акцентов, а не для ошибок.
+
+**Иконки:** единый контурный набор Lucide, толщина линии 2 px, размеры 20–24 px; базовые понятия: маршрут, календарь, карта, поиск, добавить, удалить, редактировать и повторить. Эмодзи не используются.
+
+**Референсы для анализа, не копирования:** Google Maps (понятные элементы карты), Komoot (разделение списка и карты), Wanderlog (план по дням). Заимствуются принципы навигации и иерархии, но не изображения, логотипы или интерфейсы целиком.
+
+**Правило применения:** красный `#B42318` только для ошибок; у каждого сообщения ошибки есть текст и действие восстановления. На мобильной версии главные действия располагаются одной колонкой.
+
 ---
 
 # Часть 2. Экраны
@@ -86,16 +101,74 @@
 
 | Экран | Сценарий | Роль | ФТ | Состояния | Фрейм Figma |
 |---|---|---|---|---|---|
-| Э-0. Авторизация | С-1 | Р-1 | ФТ-1–3 | Вход, регистрация, ошибки | TODO |
-| Э-1. Мои маршруты | С-4.2–4.4, С-4а–4в | Р-2 | ФТ-19, 21, 23 | Список, пусто, загрузка, ошибка | TODO |
-| Э-2. Настройка маршрута | С-2.1–2.6, С-2г, С-2д | Р-2 | ФТ-4–7 | Форма, подсказки, ошибки, генерация | TODO |
-| Э-3. Результат генерации | С-2.7–2.9, С-2б, С-2е–2з | Р-2 | ФТ-7–11, 17, 18, 24, 25 | Маршрут, частичный, пусто, ошибка | TODO |
-| Э-4. Редактирование | С-3.1–3.7, С-3а–3е | Р-2 | ФТ-12, 13, 15, 16, 26 | Редактирование, ограничения, пересчёт | TODO |
-| Э-5. Сохранение и просмотр | С-2.11–2.12, С-2и, С-4.5–4.6 | Р-2 | ФТ-20, 21, 23 | Сохранение, успех, ошибка, просмотр | TODO |
+| Э-0. Авторизация | С-1 | Р-1 | ФТ-1–3 | Вход, регистрация, ошибки | [Основной фрейм](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=4-107) |
+| Э-1. Мои маршруты | С-4.2–4.4, С-4а–4в | Р-2 | ФТ-19, 21, 23, 27 | Список, пусто, загрузка, ошибка | [Основной фрейм](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=15-52) |
+| Э-2. Настройка маршрута | С-2.1–2.6, С-2г, С-2д | Р-2 | ФТ-4–7 | Форма, подсказки, ошибки, генерация | [Основной фрейм](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=4-127) |
+| Э-3. Результат генерации | С-2.7–2.9, С-2б, С-2е–2з | Р-2 | ФТ-7–11, 17, 18, 24, 25, 27 | Маршрут, частичный, пусто, ошибка | [Основной фрейм](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=4-179) |
+| Э-4. Редактирование | С-3.1–3.7, С-3а–3е | Р-2 | ФТ-12, 13, 15, 16, 26 | Редактирование, ограничения, пересчёт | [Основной фрейм](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=15-66) |
+| Э-5. Сохранение и просмотр | С-2.11–2.12, С-2и, С-4.5–4.6 | Р-2 | ФТ-20, 21, 23 | Сохранение, успех, ошибка, просмотр | [Основной фрейм](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=4-243) |
 
 После создания макетов в Figma колонка «Фрейм Figma» заполняется ссылками через **Copy link to selection**.
 
 Каждое состояние, которое требуется продемонстрировать отдельно, должно иметь собственный фрейм.
+
+
+## 2.1.1. Детальная карта состояний и расчёт числа фреймов (ДЗ 6)
+
+**Принятое правило подсчёта:** каждое явно описанное состояние оформляется отдельным фреймом для Desktop 1366×900 и Mobile 390×844. Инвентаризация не включает отдельные библиотечные компоненты. Ссылка на фрейм ставится только после фактического создания.
+
+| Экран | Сценарии и шаги | Роль | ФТ | Состояние | Desktop | Mobile |
+|---|---|---|---|---|---|---|
+| Э-0 Авторизация | С-1.1–1.6; С-1а–1г | Р-1 | ФТ-1–3 | Вход | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=4-107) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-52) |
+| Э-0 Авторизация | С-1.1–1.6; С-1а–1г | Р-1 | ФТ-1–3 | Ошибка входа | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-71) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-91) |
+| Э-0 Авторизация | С-1.1–1.6; С-1а–1г | Р-1 | ФТ-1–3 | Регистрация | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-110) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-130) |
+| Э-0 Авторизация | С-1.1–1.6; С-1а–1г | Р-1 | ФТ-1–3 | Email занят | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-149) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-169) |
+| Э-0 Авторизация | С-1.1–1.6; С-1а–1г | Р-1 | ФТ-1–3 | Ошибка заполнения | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-188) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-208) |
+| Э-0 Авторизация | С-1.1–1.6; С-1а–1г | Р-1 | ФТ-1–3 | Загрузка | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-227) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-242) |
+| Э-1 Мои маршруты | С-4.2–4.4; С-4а–4в | Р-2 | ФТ-19,21,23,27 | Список | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=15-52) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-256) |
+| Э-1 Мои маршруты | С-4.2–4.4; С-4а–4в | Р-2 | ФТ-19,21,23,27 | Пусто | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-272) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-288) |
+| Э-1 Мои маршруты | С-4.2–4.4; С-4а–4в | Р-2 | ФТ-19,21,23,27 | Загрузка | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-303) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-319) |
+| Э-1 Мои маршруты | С-4.2–4.4; С-4а–4в | Р-2 | ФТ-19,21,23,27 | Ошибка загрузки | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-334) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-350) |
+| Э-1 Мои маршруты | С-4.2–4.4; С-4а–4в | Р-2 | ФТ-19,21,23,27 | Недоступный маршрут | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-365) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-381) |
+| Э-2 Настройка | С-2.1–2.6; С-2г–2д | Р-2 | ФТ-4–7 | Начальная форма | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-396) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-415) |
+| Э-2 Настройка | С-2.1–2.6; С-2г–2д | Р-2 | ФТ-4–7 | Заполненная форма | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=4-127) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-433) |
+| Э-2 Настройка | С-2.1–2.6; С-2г–2д | Р-2 | ФТ-4–7 | Подсказки городов | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-451) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-472) |
+| Э-2 Настройка | С-2.1–2.6; С-2г–2д | Р-2 | ФТ-4–7 | Город не выбран | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-492) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-513) |
+| Э-2 Настройка | С-2.1–2.6; С-2г–2д | Р-2 | ФТ-4–7 | Неверное число дней | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-533) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-554) |
+| Э-2 Настройка | С-2.1–2.6; С-2г–2д | Р-2 | ФТ-4–7 | Не выбраны категории | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-574) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-595) |
+| Э-2 Настройка | С-2.1–2.6; С-2г–2д | Р-2 | ФТ-4–7 | Генерация | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-615) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-634) |
+| Э-3 Результат | С-2.7–2.9; С-2б; С-2е–2з | Р-2 | ФТ-7–11,17,18,24,25,27 | Успех | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=4-179) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-652) |
+| Э-3 Результат | С-2.7–2.9; С-2б; С-2е–2з | Р-2 | ФТ-7–11,17,18,24,25,27 | Частичный результат | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-671) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-693) |
+| Э-3 Результат | С-2.7–2.9; С-2б; С-2е–2з | Р-2 | ФТ-7–11,17,18,24,25,27 | Пусто | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-714) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-736) |
+| Э-3 Результат | С-2.7–2.9; С-2б; С-2е–2з | Р-2 | ФТ-7–11,17,18,24,25,27 | Ошибка генерации | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-757) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-779) |
+| Э-3 Результат | С-2.7–2.9; С-2б; С-2е–2з | Р-2 | ФТ-7–11,17,18,24,25,27 | Ошибка пути | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-800) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-822) |
+| Э-3 Результат | С-2.7–2.9; С-2б; С-2е–2з | Р-2 | ФТ-7–11,17,18,24,25,27 | Нет фотографии | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-843) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-863) |
+| Э-4 Редактирование | С-3.1–3.7; С-3а–3е | Р-2 | ФТ-12,13,15,16,26 | Редактирование | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=15-66) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-882) |
+| Э-4 Редактирование | С-3.1–3.7; С-3а–3е | Р-2 | ФТ-12,13,15,16,26 | Поиск и добавление | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-901) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-923) |
+| Э-4 Редактирование | С-3.1–3.7; С-3а–3е | Р-2 | ФТ-12,13,15,16,26 | Лимит 5 | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-944) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-966) |
+| Э-4 Редактирование | С-3.1–3.7; С-3а–3е | Р-2 | ФТ-12,13,15,16,26 | Дубликат | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-987) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1009) |
+| Э-4 Редактирование | С-3.1–3.7; С-3а–3е | Р-2 | ФТ-12,13,15,16,26 | Другой город | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1030) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1052) |
+| Э-4 Редактирование | С-3.1–3.7; С-3а–3е | Р-2 | ФТ-12,13,15,16,26 | Пересчёт | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1073) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1093) |
+| Э-4 Редактирование | С-3.1–3.7; С-3а–3е | Р-2 | ФТ-12,13,15,16,26 | Ошибка пересчёта | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1112) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1134) |
+| Э-4 Редактирование | С-3.1–3.7; С-3а–3е | Р-2 | ФТ-12,13,15,16,26 | Отмена | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1155) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1177) |
+| Э-5 Сохранение и просмотр | С-2.11–2.12; С-2и; С-4.5–4.6 | Р-2 | ФТ-20,21,23 | Сохранение | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1198) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1213) |
+| Э-5 Сохранение и просмотр | С-2.11–2.12; С-2и; С-4.5–4.6 | Р-2 | ФТ-20,21,23 | Успех | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=4-243) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1227) |
+| Э-5 Сохранение и просмотр | С-2.11–2.12; С-2и; С-4.5–4.6 | Р-2 | ФТ-20,21,23 | Ошибка | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1243) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1260) |
+| Э-5 Сохранение и просмотр | С-2.11–2.12; С-2и; С-4.5–4.6 | Р-2 | ФТ-20,21,23 | Повторное открытие | [Desktop](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1276) | [Mobile](https://www.figma.com/design/xtpYMnlOPRkrMwqciSbmjD/lab_5_AI?node-id=16-1293) |
+
+| Экран | Состояний | Устройств | Требуется фреймов |
+|---|---:|---:|---:|
+| Э-0 Авторизация | 6 | 2 | 12 |
+| Э-1 Мои маршруты | 5 | 2 | 10 |
+| Э-2 Настройка | 7 | 2 | 14 |
+| Э-3 Результат | 6 | 2 | 12 |
+| Э-4 Редактирование | 8 | 2 | 16 |
+| Э-5 Сохранение и просмотр | 4 | 2 | 8 |
+| **Итого** | **36** | **2** | **72** |
+
+**Имеющиеся при первичной проверке (22.11.2026):** 4 фрейма Desktop: Э-0 вход, Э-2 заполнено, Э-3 успех, Э-5 успех. Недостающие варианты и ссылки требуют отдельной фактической проверки.
+
+**Примечание:** компоненты кнопок и полей с их внутренними состояниями не увеличивают число экранных фреймов. Если преподаватель требует отдельные демонстрационные фреймы компонентов, их нужно считать отдельно.
 
 ## 2.2. Э-0. Авторизация
 
@@ -131,7 +204,7 @@
 
 ### Переходы
 
-- Успешный вход → Э-1.
+- Успешный вход → Э-2 (С-1.6, согласно product.md); «Мои маршруты» доступны из навигации.
 - «Зарегистрироваться» → состояние 0в.
 - Успешная регистрация → форма входа.
 
@@ -340,7 +413,7 @@
 
 **4д. Достопримечательность другого города:**
 
-«Достопримечательность не принадлежит выбранному городу».
+«Достопримечательность не относится к выбранному городу».
 
 **4е. Пересчёт пути:** индикатор «Пересчитываем маршрут…».
 
