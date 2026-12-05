@@ -85,6 +85,19 @@ public sealed class AuthHttpTests
     }
 
     [Test]
+    public async Task SuccessfulRegistrationShowsConfirmationOnlyOnce()
+    {
+        using var browser = NewBrowser();
+        using var registered = await Register(browser);
+        AssertRedirect(registered, "/login");
+
+        var first = await browser.GetForm("/login");
+        var second = await browser.GetForm("/login");
+        Assert.That(first.Html, Does.Contain("Учётная запись создана"));
+        Assert.That(second.Html, Does.Not.Contain("Учётная запись создана"));
+    }
+
+    [Test]
     public async Task DuplicateRegistrationShowsConflictOnEmailField()
     {
         using var browser = NewBrowser();

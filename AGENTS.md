@@ -18,8 +18,9 @@
 Нужен .NET 10 SDK. Запускай из корня.
 
 ```sh
-dotnet restore tests/TravelItineraryPlanner.Backend.Tests
-dotnet run --project tests/TravelItineraryPlanner.Backend.Tests -c Release --no-restore -- --noresult --labels=All
+dotnet restore tests/TravelItineraryPlanner.Backend.Tests -m:1
+dotnet build tests/TravelItineraryPlanner.Backend.Tests -c Release --no-restore -m:1
+dotnet run --project tests/TravelItineraryPlanner.Backend.Tests -c Release --no-build -- --noresult --labels=All
 ```
 
 ## Готовность
@@ -29,7 +30,7 @@ dotnet run --project tests/TravelItineraryPlanner.Backend.Tests -c Release --no-
 Локальный запуск форм S2 использует HTTPS. При необходимости доверь сертификату разработки в своей системе через `dotnet dev-certs https --trust`.
 
 ```sh
-dotnet run --project src/TravelItineraryPlanner.Web -- --urls https://localhost:7164
+dotnet run --project src/TravelItineraryPlanner.Web -c Release --no-build -- --urls https://localhost:7164
 ```
 
-Путь по умолчанию `.local/accounts.db` относительно проекта веб-хоста. Для тестовой БД или второго экземпляра можно указать `Accounts__DatabasePath`.
+После сборки прогона выше веб-хост уже собран. Путь по умолчанию `.local/accounts.db` относительно каталога содержимого ASP.NET Core. При запуске через эту команду это каталог проекта веб-хоста. Для другой БД можно указать `Accounts__DatabasePath`.
