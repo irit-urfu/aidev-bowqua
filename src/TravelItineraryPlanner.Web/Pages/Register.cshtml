@@ -1,0 +1,25 @@
+@page "/register"
+@model RegisterModel
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<h1>Регистрация</h1>
+<form method="post" asp-page="/Register">
+    <label for="email">Email</label>
+    <input id="email" name="email" value="@Model.Email" inputmode="email" autocomplete="username"
+           aria-describedby="@(Model.EmailError is null ? null : "email-error")" />
+    @if (Model.EmailError is not null)
+    {
+        <p class="error" role="alert" id="email-error">@Model.EmailError</p>
+    }
+    <label for="password">Пароль</label>
+    <input id="password" name="password" type="password" autocomplete="new-password"
+           aria-describedby="@(Model.PasswordError is null ? null : "password-error")" />
+    @if (Model.PasswordError is not null)
+    {
+        <p class="error" role="alert" id="password-error">@Model.PasswordError</p>
+    }
+    <button type="submit">Создать аккаунт</button>
+</form>
+<p><a asp-page="/Login">Войти</a></p>

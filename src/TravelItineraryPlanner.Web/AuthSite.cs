@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using TravelItineraryPlanner.Backend.Accounts;
+
 namespace TravelItineraryPlanner.Web;
 
 public static class AuthSite
@@ -11,8 +14,29 @@ public static class AuthSite
         });
         configure?.Invoke(builder);
 
+        var databasePath = builder.Configuration["Accounts:DatabasePath"] ?? ".local/accounts.db";
+        var fullPath = Path.Combine(builder.Environment.ContentRootPath, databasePath);
+        builder.Services.AddSingleton(_ => new AccountService(fullPath));
+        builder.Services.AddRazorPages(options => options.Conventions.AuthorizePage("/Plan"));
+        builder.Services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.Always);
+        builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+            .AddCookie(options =>
+            {
+                options.LoginPath = "/login";
+                options.Cookie.Name = "bowqua.session";
+                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+                options.Cookie.HttpOnly = true;
+                options.Cookie.SameSite = SameSiteMode.Lax;
+                options.ExpireTimeSpan = TimeSpan.FromHours(8);
+                options.SlidingExpiration = false;
+            });
+
         var app = builder.Build();
-        app.MapFallback(() => Results.StatusCode(StatusCodes.Status501NotImplemented));
+        app.UseHttpsRedirection();
+        app.UseAuthentication();
+        app.UseAuthorization();
+        app.MapGet("/", () => Results.Redirect("/login"));
+        app.MapRazorPages();
         return app;
     }
 }
