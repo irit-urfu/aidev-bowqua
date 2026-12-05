@@ -11,6 +11,12 @@ public sealed class LoginModel(AccountService accounts) : PageModel
 {
     public string Email { get; private set; } = "";
     public string? Error { get; private set; }
+    public bool AccountCreated { get; private set; }
+
+    public void OnGet()
+    {
+        AccountCreated = TempData["AccountCreated"] is true;
+    }
 
     public async Task<IActionResult> OnPostAsync()
     {

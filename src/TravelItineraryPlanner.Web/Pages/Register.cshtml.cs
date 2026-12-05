@@ -17,6 +17,7 @@ public sealed class RegisterModel(AccountService accounts) : PageModel
         var errors = accounts.Register(Email, form["password"].ToString());
         if (errors == RegistrationErrors.None)
         {
+            TempData["AccountCreated"] = true;
             return RedirectToPage("/Login");
         }
 

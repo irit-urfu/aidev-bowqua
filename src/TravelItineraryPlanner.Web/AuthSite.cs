@@ -17,7 +17,8 @@ public static class AuthSite
         var databasePath = builder.Configuration["Accounts:DatabasePath"] ?? ".local/accounts.db";
         var fullPath = Path.Combine(builder.Environment.ContentRootPath, databasePath);
         builder.Services.AddSingleton(_ => new AccountService(fullPath));
-        builder.Services.AddRazorPages(options => options.Conventions.AuthorizePage("/Plan"));
+        builder.Services.AddRazorPages(options => options.Conventions.AuthorizePage("/Plan"))
+            .AddCookieTempDataProvider(options => options.Cookie.SecurePolicy = CookieSecurePolicy.Always);
         builder.Services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.Always);
         builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
             .AddCookie(options =>

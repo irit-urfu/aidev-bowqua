@@ -5,6 +5,10 @@
 }
 
 <h1>Вход</h1>
+@if (Model.AccountCreated)
+{
+    <p role="status">Учётная запись создана</p>
+}
 @if (Model.Error is not null)
 {
     <p class="error" role="alert">@Model.Error</p>
