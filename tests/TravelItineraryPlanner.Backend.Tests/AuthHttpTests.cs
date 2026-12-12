@@ -1,3 +1,5 @@
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.DataProtection;
 using System.Net;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
@@ -9,7 +11,7 @@ using TravelItineraryPlanner.Web;
 
 namespace TravelItineraryPlanner.Backend.Tests;
 
-public sealed class AuthHttpTests
+public sealed partial class AuthHttpTests
 {
     private const string Email = "guest@example.com";
     private const string Password = "First phrase!";
@@ -20,9 +22,16 @@ public sealed class AuthHttpTests
     public async Task SetUp()
     {
         folder = Directory.CreateTempSubdirectory("bowqua-auth-http-");
+        await StartHost();
+    }
+
+    private async Task StartHost()
+    {
         app = AuthSite.Build([], builder =>
         {
             builder.WebHost.UseTestServer();
+            builder.Services.AddSingleton<Func<string, bool>>(source => name => name != unavailable);
+            builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
             builder.Logging.ClearProviders();
             builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
             {
@@ -192,7 +201,7 @@ public sealed class AuthHttpTests
             return Send(HttpMethod.Post, path, new FormUrlEncodedContent(fields));
         }
 
-        private async Task<HttpResponseMessage> Send(HttpMethod method, string path, HttpContent? body = null)
+        public async Task<HttpResponseMessage> Send(HttpMethod method, string path, HttpContent? body = null)
         {
             var uri = new Uri(Origin, path);
             using var request = new HttpRequestMessage(method, uri) { Content = body };

@@ -6,3 +6,11 @@ bin/
 obj/
 TestResults/
 .local/
+.env.*
+*.pfx
+*.pem
+*.key
+*.db
+*.db-*
+*.sqlite*
+TestResult.xml
