@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Проверка С-1–С-4</title>
+<style>body{font:16px system-ui}iframe{height:780px;border:1px solid silver}pre{white-space:pre-wrap}</style>
+<h1>Проверка С-1–С-4</h1>
+<button id="go">Начать локальный тест</button>
+<pre id="result"></pre>
+<iframe width="390" title="Тестовый маршрут"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+const log = message => document.querySelector('#result').textContent += message+'\n';
+const doc = () => frame.contentDocument;
+const find = selector => doc()?.querySelector(selector);
+const wait = async selector => {
+    for(let i=0;i<200;i++){
+        if(find(selector)) return find(selector);
+        await new Promise(resolve=>setTimeout(resolve,30));
+    }
+    throw Error('Нет элемента '+selector);
+};
+const click = async selector => (await wait(selector)).click();
+function fill(selector,value) {
+    const input=find(selector);
+    input.value=value;
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function check(condition,label) { if(!condition) throw Error(label); }
+async function widths(name){
+    for(const width of [360,390,768,1366,1920,390]){
+        frame.width=width;
+        await new Promise(requestAnimationFrame);
+        const html=doc().documentElement;
+        check(html.scrollWidth<=html.clientWidth,name+' переполнение '+width);
+    }
+    log(name+' · 360 390 768 1366 1920 OK');
+}
+async function test(){
+    const email=crypto.randomUUID()+'@example.test', pass=crypto.randomUUID();
+    frame.src='/register';
+    await wait('#email');
+    await widths('Регистрация');
+    fill('#email',email);
+    fill('#password',pass);
+    await click('form button');
+    await wait('a[href="/register"]');
+    await widths('Вход');
+    fill('#email',email);
+    fill('#password',pass);
+    await click('form button');
+    await wait('#city');
+    await widths('Настройки');
+    const timings=[];
+    for(let i=0;i<20;i++){
+        const start=performance.now();
+        fill('#city','Санкт');
+        check(find('#options button').innerText.includes('Россия'),'Город');
+        timings.push(+(performance.now()-start).toFixed(2));
+    }
+    log('Город, мс '+timings.join(' ')+' p95='+timings.sort((a,b)=>a-b)[18]);
+    await click('#options button');
+    fill('#days','3');
+    for(const id of ['museum','arch','walk'])await click('input[value='+id+']');
+    await click('#generate');
+    await wait('[data-op=edit]');
+    await widths('Маршрут');
+    check(find('aside svg').querySelectorAll('g[data-op=pin]').length===2,'Метки');
+    check(find('aside svg').querySelectorAll('g:nth-child(2) polyline').length===1,'Линия');
+    await click('[data-index="1"]');
+    check(find('#place-s3') && !find('#place-s1'),'Смена дня');
+    find('g[data-id=s3]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    check(find('#place-s3').open && find('#place-s3').innerText.includes('Описание отсутствует') &&
+        find('#place-s3 .photo') && find('#place-s3').innerText.includes('Казанская площадь'),'Карточка');
+    log('Карта, выбор дня и карточка OK');
+    await click('[data-index="0"]');
+    await click('[data-op=edit]');
+    await wait('#search');
+    await widths('Редактор');
+    fill('#search','сад');
+    await click('#matches button');
+    await wait('#place-s7');
+    await click('[data-op=up][data-place=s7]');
+    await wait('article:nth-child(2) #place-s7');
+    await click('[data-op=cancel]');
+    await wait('[data-op=edit]');
+    check(!find('#place-s7'),'Отмена');
+    await click('[data-op=save]');
+    await wait('[data-op=edit]:only-child');
+    check(find('#notice').innerText.includes('сохранён'),'Сохранение');
+    await click('[data-op=list]');
+    await wait('[data-op=open]');
+    await widths('Список');
+    await click('[data-op=open]');
+    await wait('#place-s1');
+    log('Добавление, порядок, отмена, сохранение и открытие OK');
+}
+document.querySelector('#go').onclick=()=>test().catch(error=>log('Ошибка '+error.message));
+</script>
