@@ -104,7 +104,8 @@ public sealed partial class AuthHttpTests
         var before = await Make(client);
         await Call(client,"edit");
         Assert.That((await Call(client,"search","q=с"))["items"]!.AsArray(), Is.Empty);
-        Assert.That((await Call(client,"search","q=Са"))["items"]![0]!["id"]!.ToString(), Is.EqualTo("s7"));
+        var matches = (await Call(client,"search","q=Са"))["items"]!.AsArray();
+        Assert.That(matches.Select(p => p!["id"]!.ToString()), Is.EqualTo(new[]{"s2","s7"}));
         var added = await Call(client,"add","day=1&place=s7");
         Assert.That(Ids(added), Is.EqualTo(new[]{"s1","s2","s7"}));
         Assert.That(Days(added)[0]!["minutes"]!.GetValue<int>(), Is.GreaterThan(12));

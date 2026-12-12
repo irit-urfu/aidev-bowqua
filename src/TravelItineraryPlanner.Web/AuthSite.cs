@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using TravelItineraryPlanner.Backend.Accounts;
+using TravelItineraryPlanner.Backend.Trips;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace TravelItineraryPlanner.Web;
 
@@ -17,6 +20,11 @@ public static class AuthSite
         var databasePath = builder.Configuration["Accounts:DatabasePath"] ?? ".local/accounts.db";
         var fullPath = Path.Combine(builder.Environment.ContentRootPath, databasePath);
         builder.Services.AddSingleton(_ => new AccountService(fullPath));
+        builder.Services.AddSingleton(_ => new TripStore(fullPath));
+        builder.Services.AddMemoryCache();
+        builder.Services.TryAddSingleton<Func<string,bool>>(_ => _ => true);
+        if (builder.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("LocalKeys"))
+            builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
         builder.Services.AddRazorPages(options => options.Conventions.AuthorizePage("/Plan"))
             .AddCookieTempDataProvider(options => options.Cookie.SecurePolicy = CookieSecurePolicy.Always);
         builder.Services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.Always);
@@ -34,6 +42,7 @@ public static class AuthSite
 
         var app = builder.Build();
         app.UseHttpsRedirection();
+        app.UseStaticFiles();
         app.UseAuthentication();
         app.UseAuthorization();
         app.MapGet("/", () => Results.Redirect("/login"));

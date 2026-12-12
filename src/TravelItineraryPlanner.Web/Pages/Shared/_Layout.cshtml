@@ -21,6 +21,10 @@
         :focus-visible { outline: 3px solid #126f8c; outline-offset: 3px; }
         .error { margin: 0.2rem 0; color: #9f2929; }
     </style>
+    @if (User.Identity?.IsAuthenticated == true && Context.Request.Path == "/plan")
+    {
+        <link rel="stylesheet" href="/plan.css" />
+    }
 </head>
 <body>
     <main>

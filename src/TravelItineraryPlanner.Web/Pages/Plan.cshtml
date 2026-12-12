@@ -1,7 +1,14 @@
 @page "/plan"
-@{
-    ViewData["Title"] = "Создать маршрут";
-}
-
-<h1>Создать маршрут</h1>
-<p>Вход выполнен.</p>
+@model PlanModel
+@using TravelItineraryPlanner.Backend.Trips
+@{ ViewData["Title"] = "Маршруты"; }
+@Html.AntiForgeryToken()
+<nav><button data-op="new">Создать маршрут</button><button data-op="list">Мои маршруты</button></nav>
+<p id="notice" role="status">Вход выполнен</p>
+<section id="workspace"></section>
+<script>
+const cities = @Json.Serialize(Catalog.Cities);
+const labels = @Json.Serialize(Catalog.Categories);
+const roads = @Json.Serialize(Catalog.Cities.Keys.ToDictionary(k => k,k => Network.Roads(k)));
+</script>
+<script src="/plan.js" defer></script>

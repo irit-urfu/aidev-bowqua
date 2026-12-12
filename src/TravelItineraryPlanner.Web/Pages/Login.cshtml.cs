@@ -30,7 +30,7 @@ public sealed class LoginModel(AccountService accounts) : PageModel
         }
 
         const string scheme = CookieAuthenticationDefaults.AuthenticationScheme;
-        var identity = new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, id.ToString("D"))], scheme);
+        var identity = new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, id.ToString("D")), new Claim(ClaimTypes.Sid, Guid.NewGuid().ToString())], scheme);
         await HttpContext.SignInAsync(scheme, new ClaimsPrincipal(identity));
         return RedirectToPage("/Plan");
     }
