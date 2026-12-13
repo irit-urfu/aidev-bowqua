@@ -1,0 +1,138 @@
+NUnitLite 4.2.2 (Release)
+Copyright (c) Charlie Poole, Rob Prouse and Contributors. MIT License - see LICENSE.txt
+
+Runtime Environment
+   OS Version: Microsoft Windows 10.0.26300
+  CLR Version: 10.0.3
+
+Test Files
+    .\tests\TravelItineraryPlanner.Backend.Tests\bin\Release\net10.0\TravelItineraryPlanner.Backend.Tests.dll
+
+Test Discovery
+  Start time: 2026-12-12 11:18:40Z
+    End time: 2026-12-12 11:18:40Z
+    Duration: 0.052 seconds
+
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.BothInvalidFieldsAreReportedAndNoAccountIsCreated
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.DuplicateRegistrationDoesNotOverwritePassword
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.EmailLengthIsMeasuredAfterTrimming(254,None)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.EmailLengthIsMeasuredAfterTrimming(255,InvalidEmail)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.InvalidEmailIsRejected("a@@b.co")
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.InvalidEmailIsRejected("@b.co")
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.InvalidEmailIsRejected("a@")
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.InvalidEmailIsRejected("a@b")
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.PasswordLengthUsesUnicodeCharacters(11,InvalidPasswordLength)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.PasswordLengthUsesUnicodeCharacters(12,None)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.PasswordLengthUsesUnicodeCharacters(72,None)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.PasswordLengthUsesUnicodeCharacters(73,InvalidPasswordLength)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.RegistrationSavesOnlyVerifierAndAllowsLoginAfterReopening
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.SimultaneousRegistrationAcceptsOnlyOneAccount
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.DuplicateRegistrationShowsConflictOnEmailField
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Edit
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Failures
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Generate
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.GuestRegistersSignsInAndReachesProtectedPage
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.InvalidCredentialsShowSameErrorAndGrantNoSession("guest@example.com","Other phrase!")
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.InvalidCredentialsShowSameErrorAndGrantNoSession("unknown@example.com","First phrase!")
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.InvalidFieldsShowBothErrorsAndPasswordIsNotEchoed
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Limits
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Ownership
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PostWithoutAntiforgeryTokenIsRejected("/register")
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PostWithoutAntiforgeryTokenIsRejected("/login")
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Settings
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Sparse
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.SuccessfulRegistrationShowsConfirmationOnlyOnce
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.DayWithAtMostOneVisitNeedsNoTransitions(0)
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.DayWithAtMostOneVisitNeedsNoTransitions(1)
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.EditorKeepsManualOrderAfterGeneration
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.EqualCostsUseOrdinalOrder
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.FiveVisitsUseTotalsLargerThanInt
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.GenerationFindsGlobalMinimumInDirectedMatrix
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.GenerationUsesOnlyReachableTransitions(True)
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.GenerationUsesOnlyReachableTransitions(False)
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.IncompleteMatrixIsRejected
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.InvalidVisitIdsAreRejectedInBothModes("A","B","C","D","E","F")
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.InvalidVisitIdsAreRejectedInBothModes("A","A")
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.InvalidVisitIdsAreRejectedInBothModes("A","")
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.NegativeDurationIsRejected
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.AcceptsBoundaryDayCount(1)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.AcceptsBoundaryDayCount(14)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.AcceptsThreeDaysWithTwoCategories
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.RejectsEmptyCategories
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.RejectsInvalidDayCount(0m)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.RejectsInvalidDayCount(15m)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.RejectsInvalidDayCount(1.5m)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.RejectsInvalidDayCount(1.0000000000000000000000000001m)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.ReportsBothErrorsInFieldOrder
+
+Errors, Failures and Warnings
+
+1) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Edit
+  The form must contain an antiforgery token.
+Assert.That(token.Success, Is.True)
+  Expected: True
+  But was:  False
+   at TravelItineraryPlanner.Backend.Tests.AuthHttpTests.FakeBrowser.GetForm(String path) in .\tests\TravelItineraryPlanner.Backend.Tests\AuthHttpTests.cs:line 187
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+
+2) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Failures
+  The form must contain an antiforgery token.
+Assert.That(token.Success, Is.True)
+  Expected: True
+  But was:  False
+   at TravelItineraryPlanner.Backend.Tests.AuthHttpTests.FakeBrowser.GetForm(String path) in .\tests\TravelItineraryPlanner.Backend.Tests\AuthHttpTests.cs:line 187
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+
+3) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Generate
+  The form must contain an antiforgery token.
+Assert.That(token.Success, Is.True)
+  Expected: True
+  But was:  False
+   at TravelItineraryPlanner.Backend.Tests.AuthHttpTests.FakeBrowser.GetForm(String path) in .\tests\TravelItineraryPlanner.Backend.Tests\AuthHttpTests.cs:line 187
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+
+4) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Limits
+  The form must contain an antiforgery token.
+Assert.That(token.Success, Is.True)
+  Expected: True
+  But was:  False
+   at TravelItineraryPlanner.Backend.Tests.AuthHttpTests.FakeBrowser.GetForm(String path) in .\tests\TravelItineraryPlanner.Backend.Tests\AuthHttpTests.cs:line 187
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+
+5) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Ownership
+  The form must contain an antiforgery token.
+Assert.That(token.Success, Is.True)
+  Expected: True
+  But was:  False
+   at TravelItineraryPlanner.Backend.Tests.AuthHttpTests.FakeBrowser.GetForm(String path) in .\tests\TravelItineraryPlanner.Backend.Tests\AuthHttpTests.cs:line 187
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+
+6) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Settings
+  The form must contain an antiforgery token.
+Assert.That(token.Success, Is.True)
+  Expected: True
+  But was:  False
+   at TravelItineraryPlanner.Backend.Tests.AuthHttpTests.FakeBrowser.GetForm(String path) in .\tests\TravelItineraryPlanner.Backend.Tests\AuthHttpTests.cs:line 187
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+
+7) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Sparse
+  The form must contain an antiforgery token.
+Assert.That(token.Success, Is.True)
+  Expected: True
+  But was:  False
+   at TravelItineraryPlanner.Backend.Tests.AuthHttpTests.FakeBrowser.GetForm(String path) in .\tests\TravelItineraryPlanner.Backend.Tests\AuthHttpTests.cs:line 187
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+
+Run Settings
+    Number of Test Workers: 20
+    Work Directory: .
+    Internal Trace: Off
+
+Test Run Summary
+  Overall result: Failed
+  Test Count: 51, Passed: 44, Failed: 7, Warnings: 0, Inconclusive: 0, Skipped: 0
+    Failed Tests - Failures: 7, Errors: 0, Invalid: 0
+  Start time: 2026-12-12 11:18:40Z
+    End time: 2026-12-12 11:18:44Z
+    Duration: 3.931 seconds
+

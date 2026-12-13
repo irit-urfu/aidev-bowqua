@@ -1,0 +1,4 @@
+1) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Edit
+  Expected: "s7"
+  But was:  "s2"
+  Test Count: 51, Passed: 50, Failed: 1, Warnings: 0, Inconclusive: 0, Skipped: 0

@@ -1,0 +1,15 @@
+  Start time: 2026-12-12 11:13:54Z
+    End time: 2026-12-12 11:13:54Z
+1) Error : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.DuplicateRegistrationShowsConflictOnEmailField
+System.Security.Cryptography.CryptographicException : An error occurred while trying to encrypt the provided data. Refer to the inner exception for more information.
+  ----> System.UnauthorizedAccessException : Access to the path is denied.
+2) Error : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.GuestRegistersSignsInAndReachesProtectedPage
+3) Error : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.InvalidCredentialsShowSameErrorAndGrantNoSession("guest@example.com","Other phrase!")
+4) Error : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.InvalidCredentialsShowSameErrorAndGrantNoSession("unknown@example.com","First phrase!")
+5) Error : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.InvalidFieldsShowBothErrorsAndPasswordIsNotEchoed
+6) Error : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PostWithoutAntiforgeryTokenIsRejected("/register")
+7) Error : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PostWithoutAntiforgeryTokenIsRejected("/login")
+8) Error : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.SuccessfulRegistrationShowsConfirmationOnlyOnce
+  Overall result: Failed
+  Test Count: 44, Passed: 36, Failed: 8, Warnings: 0, Inconclusive: 0, Skipped: 0
+    End time: 2026-12-12 11:13:57Z
