@@ -25,10 +25,12 @@ public sealed class PlanModel(TripStore store, IMemoryCache cache, ILogger<PlanM
     {
         var session = User.FindFirstValue(ClaimTypes.Sid);
         if (session == null) return Challenge();
+        var tab = Request.Form["tab"].ToString();
+        if (tab.Length > 0 && !Guid.TryParseExact(tab,"D",out _)) return BadRequest();
         Workspace state;
         lock (cache)
         {
-            state = cache.GetOrCreate("trip:"+session, entry =>
+            state = cache.GetOrCreate("trip:"+session+":"+tab, entry =>
             {
                 entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(8);
                 return new Workspace();

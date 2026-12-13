@@ -16,6 +16,9 @@ public static class AuthSite
             ApplicationName = typeof(AuthSite).Assembly.GetName().Name
         });
         configure?.Invoke(builder);
+        builder.WebHost.ConfigureKestrel(server => server.ConfigureHttpsDefaults(https =>
+            https.SslProtocols = System.Security.Authentication.SslProtocols.Tls12 |
+                System.Security.Authentication.SslProtocols.Tls13));
 
         var databasePath = builder.Configuration["Accounts:DatabasePath"] ?? ".local/accounts.db";
         var fullPath = Path.Combine(builder.Environment.ContentRootPath, databasePath);

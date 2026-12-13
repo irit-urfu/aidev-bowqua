@@ -1,6 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const root = $('#workspace');
 const statusLine = $('#notice');
+const tab = crypto.randomUUID();
 const token = $('input[name=__RequestVerificationToken]').value;
 let trip, editing, day = 0, busy = false;
 
@@ -11,7 +12,7 @@ function button(op, title, data = '') {
 async function request(op, args = {}) {
     const response = await fetch('/plan?handler=Trip', {
         method: 'POST',
-        body: new URLSearchParams({op, ...args, __RequestVerificationToken: token})
+        body: new URLSearchParams({op, tab, ...args, __RequestVerificationToken: token})
     });
     if (response.redirected || response.status === 400) location.assign('/login');
     if (!response.ok) throw new Error();
