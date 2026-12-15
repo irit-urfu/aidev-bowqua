@@ -1,0 +1,86 @@
+NUnitLite 4.2.2 (Release)
+Copyright (c) Charlie Poole, Rob Prouse and Contributors. MIT License - see LICENSE.txt
+
+Runtime Environment
+   OS Version: Microsoft Windows 10.0.26300
+  CLR Version: 10.0.3
+
+Test Files
+    .\tests\TravelItineraryPlanner.Backend.Tests\bin\Release\net10.0\TravelItineraryPlanner.Backend.Tests.dll
+
+Test Discovery
+  Start time: 2026-12-12 11:28:43Z
+    End time: 2026-12-12 11:28:43Z
+    Duration: 0.082 seconds
+
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.BothInvalidFieldsAreReportedAndNoAccountIsCreated
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.DuplicateRegistrationDoesNotOverwritePassword
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.EmailLengthIsMeasuredAfterTrimming(254,None)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.EmailLengthIsMeasuredAfterTrimming(255,InvalidEmail)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.InvalidEmailIsRejected("a@@b.co")
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.InvalidEmailIsRejected("@b.co")
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.InvalidEmailIsRejected("a@")
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.InvalidEmailIsRejected("a@b")
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.PasswordLengthUsesUnicodeCharacters(11,InvalidPasswordLength)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.PasswordLengthUsesUnicodeCharacters(12,None)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.PasswordLengthUsesUnicodeCharacters(72,None)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.PasswordLengthUsesUnicodeCharacters(73,InvalidPasswordLength)
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.RegistrationSavesOnlyVerifierAndAllowsLoginAfterReopening
+=> TravelItineraryPlanner.Backend.Tests.AccountServiceTests.SimultaneousRegistrationAcceptsOnlyOneAccount
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.DuplicateRegistrationShowsConflictOnEmailField
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Edit
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Failures
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.FifthPlaceAndGeometryAfterMove
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Generate
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.GuestRegistersSignsInAndReachesProtectedPage
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.InvalidCredentialsShowSameErrorAndGrantNoSession("guest@example.com","Other phrase!")
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.InvalidCredentialsShowSameErrorAndGrantNoSession("unknown@example.com","First phrase!")
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.InvalidFieldsShowBothErrorsAndPasswordIsNotEchoed
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Limits
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Measurements
+generation ms [38.22, 8.97, 8.82, 10.76, 8.21, 10.48, 10.02, 9.21, 8.72, 10.04, 9.16, 8.18, 9.2, 8.33, 7.93, 8.65, 7.62, 8.36, 8.11, 9.98] p95=10.76
+edit ms [1.25, 1.08, 0.92, 0.98, 0.93, 1, 0.95, 0.95, 0.91, 0.9, 0.91, 1, 0.95, 0.85, 0.86, 0.86, 0.86, 0.86, 0.93, 0.86] p95=1.08
+list ms [4.73, 2.64, 2.47, 2.58, 2.42, 2.83, 2.5, 2.4, 2.43, 2.44, 2.87, 2.58, 2.45, 2.39, 2.62, 2.91, 2.61, 2.6, 2.57, 2.48] p95=2.91
+failure ms [5.14, 4.05, 4.6, 4.65, 4.33, 3.84, 3.59, 4.38, 4.45, 4.87, 4.5, 4.3, 4.42, 3.74, 4.18, 4.49, 4.2, 4.17, 5, 5.17] p95=5.14
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Ownership
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PostWithoutAntiforgeryTokenIsRejected("/register")
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PostWithoutAntiforgeryTokenIsRejected("/login")
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Settings
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.Sparse
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.SuccessfulRegistrationShowsConfirmationOnlyOnce
+=> TravelItineraryPlanner.Backend.Tests.AuthHttpTests.TwoTabsSaveOnlyTheirOwnDraft
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.DayWithAtMostOneVisitNeedsNoTransitions(0)
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.DayWithAtMostOneVisitNeedsNoTransitions(1)
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.EditorKeepsManualOrderAfterGeneration
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.EqualCostsUseOrdinalOrder
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.FiveVisitsUseTotalsLargerThanInt
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.GenerationFindsGlobalMinimumInDirectedMatrix
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.GenerationUsesOnlyReachableTransitions(True)
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.GenerationUsesOnlyReachableTransitions(False)
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.IncompleteMatrixIsRejected
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.InvalidVisitIdsAreRejectedInBothModes("A","B","C","D","E","F")
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.InvalidVisitIdsAreRejectedInBothModes("A","A")
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.InvalidVisitIdsAreRejectedInBothModes("A","")
+=> TravelItineraryPlanner.Backend.Tests.DayVisitOrderTests.NegativeDurationIsRejected
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.AcceptsBoundaryDayCount(1)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.AcceptsBoundaryDayCount(14)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.AcceptsThreeDaysWithTwoCategories
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.RejectsEmptyCategories
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.RejectsInvalidDayCount(0m)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.RejectsInvalidDayCount(15m)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.RejectsInvalidDayCount(1.5m)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.RejectsInvalidDayCount(1.0000000000000000000000000001m)
+=> TravelItineraryPlanner.Backend.Tests.RouteSettingsValidatorTests.ReportsBothErrorsInFieldOrder
+
+Run Settings
+    Number of Test Workers: 20
+    Work Directory: .
+    Internal Trace: Off
+
+Test Run Summary
+  Overall result: Passed
+  Test Count: 54, Passed: 54, Failed: 0, Warnings: 0, Inconclusive: 0, Skipped: 0
+  Start time: 2026-12-12 11:28:43Z
+    End time: 2026-12-12 11:28:49Z
+    Duration: 6.530 seconds
+
