@@ -17,6 +17,14 @@ small:not(:empty),#notice { display:block; color:#b42318; margin:.6rem 0; }
 #notice:empty { margin:0; }
 #generate,.bottom { margin-top:1.5rem; }
 article,aside { border:1px solid #dce5e2; padding:.85rem; border-radius:1rem; margin-bottom:.7rem; }
+.route-heading { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; }
+.route-heading [data-op=open] { flex:1 1 19rem; text-align:left; }
+.route-heading [data-op=preview] { background:#e6f4f0; color:#155e52; }
+.route-heading + p { color:#526764; margin:.65rem 0 0; }
+.preview { border-top:1px solid #dce5e2; margin-top:.8rem; padding-top:.8rem; }
+.preview > strong { color:#155e52; }
+.preview > div { margin-top:.65rem; border-left:3px solid #a6d9cd; padding-left:.75rem; }
+.preview strong { display:block; }
 summary { font-weight:650; }
 .photo { background:#f5f7f6; color:#526764; padding:2rem; text-align:center; }
 img { max-width:100%; }

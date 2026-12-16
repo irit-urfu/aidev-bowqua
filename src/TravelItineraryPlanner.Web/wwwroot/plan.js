@@ -135,7 +135,40 @@ function render() {
     };
 }
 
-async function run(op,args={}) {
+function savedRoute(item) {
+    const data = `data-id="${item.id}"`;
+    const panel = 'preview-'+item.id;
+    return `<article>
+        <div class="route-heading">
+            ${button('open',item.name,data)}
+            ${button('preview','Кратко',`${data} aria-expanded="false" aria-controls="${panel}"`)}
+        </div>
+        <p>${cities[item.city]} · Дней: ${item.count} · ${item.categories.map(c=>labels[c]).join(', ')}</p>
+        <div class="preview" id="${panel}" hidden></div>
+    </article>`;
+}
+
+function showPreview(control, preview) {
+    const panel = document.getElementById(control.getAttribute('aria-controls'));
+    panel.replaceChildren();
+    if (preview) {
+        const mode = document.createElement('strong');
+        mode.textContent = preview.mode==='walk'?'Пешком':'На автомобиле';
+        panel.append(mode);
+        preview.days.forEach((d,i) => {
+            const row = document.createElement('div');
+            const heading = document.createElement('strong');
+            heading.textContent = `День ${i+1} · ${d.start} · ${d.minutes} мин в пути`;
+            row.append(heading, d.places.join(' → ') || 'Нет достопримечательностей');
+            panel.append(row);
+        });
+    }
+    panel.hidden = !preview;
+    control.textContent = preview?'Свернуть':'Кратко';
+    control.setAttribute('aria-expanded',String(!!preview));
+}
+
+async function run(op,args={},control) {
     if (busy) return;
     busy = true;
     statusLine.textContent = op==='generate'?'Генерируем маршрут…':'Загрузка…';
@@ -143,6 +176,11 @@ async function run(op,args={}) {
     try {
         const res = await request(op,args);
         statusLine.textContent = res.error || (op==='save'?'Маршрут сохранён':'');
+        if (op==='preview') {
+            if (res.preview) showPreview(control,res.preview);
+            else control.textContent='Повторить';
+            return;
+        }
         if (res.fields) {
             for (const [field,message] of Object.entries(res.fields)) $('#'+field+'-error').textContent = message;
             return;
@@ -150,9 +188,7 @@ async function run(op,args={}) {
         if (op==='new') { trip=null; settings(); return; }
         if (op==='list') {
             root.innerHTML = '<h1>Мои маршруты</h1>'+(res.error?button('list','Повторить'):
-                res.items.map(item=>`<article>${button('open',item.name,`data-id="${item.id}"`)}
-                <p>${cities[item.city]} · Дней: ${item.count} · ${item.categories.map(c=>labels[c]).join(', ')}</p></article>`)
-                    .join('')||'<p>У вас пока нет маршрутов</p>'+button('new','Создать маршрут'));
+                res.items.map(savedRoute).join('')||'<p>У вас пока нет маршрутов</p>'+button('new','Создать маршрут'));
             return;
         }
         if (op==='generate'&&!res.trip) {
@@ -174,6 +210,7 @@ async function run(op,args={}) {
     finally {
         busy=false;
         document.querySelectorAll('button').forEach(b=>b.disabled=false);
+        if (op==='preview') control.focus({preventScroll:true});
     }
 }
 
@@ -188,6 +225,9 @@ document.addEventListener('click',e=>{
         $('#city').value=cities[id];
         $('#city').dataset.id=id;
         $('#options').replaceChildren();
+    } else if (op==='preview') {
+        if (action.getAttribute('aria-expanded')==='true') showPreview(action,null);
+        else run(op,{id},action);
     } else if (op==='day') { day=Number(index); render(); }
     else if (op==='settings') settings(trip);
     else if (op==='focus') $('#city').focus();
