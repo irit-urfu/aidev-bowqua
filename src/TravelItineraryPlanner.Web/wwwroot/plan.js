@@ -187,8 +187,10 @@ async function run(op,args={},control) {
         }
         if (op==='new') { trip=null; settings(); return; }
         if (op==='list') {
-            root.innerHTML = '<h1>Мои маршруты</h1>'+(res.error?button('list','Повторить'):
-                res.items.map(savedRoute).join('')||'<p>У вас пока нет маршрутов</p>'+button('new','Создать маршрут'));
+            const resume = trip && editing ? button('back','Вернуться к редактированию') : '';
+            const list = res.error ? button('list','Повторить') :
+                res.items.map(savedRoute).join('')||'<p>У вас пока нет маршрутов</p>'+button('new','Создать маршрут');
+            root.innerHTML = '<h1>Мои маршруты</h1>'+resume+list;
             return;
         }
         if (op==='generate'&&!res.trip) {
@@ -231,7 +233,7 @@ document.addEventListener('click',e=>{
     } else if (op==='day') { day=Number(index); render(); }
     else if (op==='settings') settings(trip);
     else if (op==='focus') $('#city').focus();
-    else if (op==='back') render();
+    else if (op==='back') { statusLine.textContent=''; render(); }
     else if (op==='zoom') $('svg').classList.toggle('zoom');
     else if (op==='pin') {
         const card=$('#place-'+id);
