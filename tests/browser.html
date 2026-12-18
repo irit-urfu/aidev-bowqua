@@ -25,14 +25,43 @@ function fill(selector,value) {
     input.dispatchEvent(new Event('input',{bubbles:true}));
 }
 function check(condition,label) { if(!condition) throw Error(label); }
-async function widths(name){
+async function widths(name,button){
     for(const width of [360,390,768,1366,1920,390]){
         frame.width=width;
         await new Promise(requestAnimationFrame);
+        if(button){
+            check(find(button),'Нет кнопки Кратко');
+            const rect=find(button).getBoundingClientRect();
+            check(rect.width>=44 && rect.height>=44,'Размер кнопки предпросмотра при '+width);
+        }
         const html=doc().documentElement;
         check(html.scrollWidth<=html.clientWidth,name+' переполнение '+width);
     }
     log(name+' · 360 390 768 1366 1920 OK');
+}
+async function checkPreview(){
+    const selector='article button[data-op=preview]';
+    const button=await wait(selector+'[aria-expanded=false]');
+    check(button.innerText.trim()==='Кратко','Подпись предпросмотра');
+    const id=button.getAttribute('aria-controls');
+    check(id,'Нет aria-controls');
+    const panel=()=>doc().getElementById(id);
+    check(!panel()?.checkVisibility(),'Сводка уже видна');
+    button.click();
+    const expanded=await wait(selector+'[aria-expanded=true]');
+    check(expanded.innerText.trim()==='Свернуть' && expanded.getAttribute('aria-controls')===id,
+        'Кнопка раскрытой сводки');
+    check(panel()?.checkVisibility() && expanded.closest('article').contains(panel()),'Сводка в карточке');
+    const summary=panel().innerText.replace(/\s+/g,' ');
+    for(const text of ['Пешком','День 1','09:00','Эрмитаж','Исаакиевский собор','Казанский собор',
+        'Дом Зингера','Русский музей','Спас на Крови'])
+        check(summary.includes(text),'Нет в сводке '+text);
+    check(/12\s*мин/.test(summary),'Время перехода в первый день');
+    await widths('Предпросмотр',selector);
+    await click(selector);
+    const collapsed=await wait(selector+'[aria-expanded=false]');
+    check(collapsed.innerText.trim()==='Кратко' && !panel()?.checkVisibility(),'Сворачивание сводки');
+    log('Предпросмотр и сворачивание OK');
 }
 async function test(){
     const email=crypto.randomUUID()+'@example.test', pass=crypto.randomUUID();
@@ -88,7 +117,8 @@ async function test(){
     check(find('#notice').innerText.includes('сохранён'),'Сохранение');
     await click('[data-op=list]');
     await wait('[data-op=open]');
-    await widths('Список');
+    await widths('Список','article button[data-op=preview]');
+    await checkPreview();
     await click('[data-op=open]');
     await wait('#place-s1');
     log('Добавление, порядок, отмена, сохранение и открытие OK');

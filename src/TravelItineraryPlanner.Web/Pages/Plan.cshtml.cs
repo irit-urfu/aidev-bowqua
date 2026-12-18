@@ -84,6 +84,7 @@ public sealed class PlanModel(TripStore store, IMemoryCache cache, ILogger<PlanM
                 Record("route_viewed");
                 return ViewTrip(result.Complete ? null : PathError);
             case "list":
+            case "preview":
             case "open":
                 try
                 {
@@ -91,6 +92,14 @@ public sealed class PlanModel(TripStore store, IMemoryCache cache, ILogger<PlanM
                         new { t.Id, t.Name, t.City, t.Categories, count = t.Days.Length }) };
                     var found = store.Read(Owner,Field("id")).SingleOrDefault();
                     if (found == null) return new { error = Missing };
+                    if (op == "preview")
+                    {
+                        var days = found.Days.Select(d => new
+                        {
+                            d.Start, places = d.Places.Select(p => p.Name), d.Minutes
+                        });
+                        return new { preview = new { found.Mode, days } };
+                    }
                     state.Current = found;
                     state.Original = null;
                     Record("route_reopened",found.Id);
@@ -98,7 +107,13 @@ public sealed class PlanModel(TripStore store, IMemoryCache cache, ILogger<PlanM
                 }
                 catch (Exception ex) when (ex is SqliteException or System.Text.Json.JsonException)
                 {
-                    return new { error = op == "list" ? "Не удалось загрузить маршруты" : Missing };
+                    var message = op switch
+                    {
+                        "list" => "Не удалось загрузить маршруты",
+                        "preview" => "Не удалось загрузить предпросмотр",
+                        _ => Missing
+                    };
+                    return new { error = message };
                 }
         }
         if (current == null) return new { error = Missing };
