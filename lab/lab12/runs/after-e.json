@@ -1,0 +1,41 @@
+{
+  "task": "T-010",
+  "stage": "after-e",
+  "attempt": 3,
+  "passed": true,
+  "checks": [
+    {
+      "name": "tests",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "steps",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "sensitive",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "invisible",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "impact",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    }
+  ],
+  "instruments": {
+    "sensitive": "patterns"
+  }
+}

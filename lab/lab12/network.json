@@ -1,0 +1,22 @@
+{
+  "change_type": "new",
+  "red": [
+    {
+      "command": "node acceptance_tests/network.cjs",
+      "exit_code": 1,
+      "output": "http://127.0.0.1:18013/\nT-010. Нет сообщения об обрыве связи\n",
+      "recorded_by": "orchestrator",
+      "sha": "67256f0dd8369944913fb1169374f411ac63aa54"
+    }
+  ],
+  "before": [],
+  "after": [
+    {
+      "command": "node acceptance_tests/network.cjs",
+      "exit_code": 0,
+      "output": "http://127.0.0.1:18013/\nOK T-010. Восстановление списка после обрыва связи\n",
+      "recorded_by": "orchestrator",
+      "sha": "bc6973f383b49f45b5d9293ba4e1b9e1af581e3a"
+    }
+  ]
+}
