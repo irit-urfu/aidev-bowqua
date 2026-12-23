@@ -198,7 +198,10 @@ async function run(op,args={},control) {
     document.querySelectorAll('button').forEach(b=>b.disabled=true);
     try {
         if (op==='list') root.innerHTML = '<h1>Мои маршруты</h1>';
-        const res = await request(op,args);
+        const res = await request(op,args).catch(error => {
+            if (op==='list') return {error:'Не удалось загрузить маршруты'};
+            throw error;
+        });
         statusLine.textContent = res.error || (op==='save'?'Маршрут сохранён':'');
         if (op==='preview') {
             if (res.preview) showPreview(control,res.preview);
@@ -235,7 +238,6 @@ async function run(op,args={},control) {
         if (res.error && op==='save' && $('[data-op=save]')) $('[data-op=save]').textContent='Повторить сохранение';
     } catch {
         statusLine.textContent='Не удалось получить ответ. Проверьте соединение и повторите действие.';
-        if (op==='list') root.innerHTML = '<h1>Мои маршруты</h1>'+button('list','Повторить');
     }
     finally {
         busy=false;
