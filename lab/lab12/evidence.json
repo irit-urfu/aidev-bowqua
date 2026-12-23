@@ -1,0 +1,22 @@
+{
+  "change_type": "new",
+  "red": [
+    {
+      "command": "node acceptance_tests/city.cjs",
+      "exit_code": 1,
+      "output": "http://127.0.0.1:18012/\nT-010. Нужен один доступный список Город\n",
+      "recorded_by": "orchestrator",
+      "sha": "68612be3f300e6eeeb9c4f1834f78a89cf116b79"
+    }
+  ],
+  "before": [],
+  "after": [
+    {
+      "command": "node acceptance_tests/city.cjs",
+      "exit_code": 0,
+      "output": "http://127.0.0.1:18012/\nOK T-010. Фильтр по городу, предпросмотр, пустой список и повтор загрузки\n",
+      "recorded_by": "orchestrator",
+      "sha": "bc6973f383b49f45b5d9293ba4e1b9e1af581e3a"
+    }
+  ]
+}
