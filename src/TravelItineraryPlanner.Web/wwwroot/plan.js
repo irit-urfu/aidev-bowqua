@@ -148,6 +148,29 @@ function savedRoute(item) {
     </article>`;
 }
 
+function cityFilter(items) {
+    const cards = root.querySelectorAll('article');
+    cards[0].insertAdjacentHTML('beforebegin', `<div class="actions city-filter">
+        <label for="route-city">Город</label>
+        <select id="route-city"><option value="">Все города</option></select>
+        <button type="button">Сбросить</button>
+    </div>`);
+    const select = $('#route-city');
+    for (const city of new Set(items.map(item => item.city)))
+        select.add(new Option(cities[city], city));
+
+    function apply() {
+        cards.forEach((card, i) => {
+            card.hidden = select.value !== '' && items[i].city !== select.value;
+        });
+    }
+    select.onchange = apply;
+    $('.city-filter button').onclick = () => {
+        select.value = '';
+        apply();
+    };
+}
+
 function showPreview(control, preview) {
     const panel = document.getElementById(control.getAttribute('aria-controls'));
     panel.replaceChildren();
@@ -174,6 +197,7 @@ async function run(op,args={},control) {
     statusLine.textContent = op==='generate'?'Генерируем маршрут…':'Загрузка…';
     document.querySelectorAll('button').forEach(b=>b.disabled=true);
     try {
+        if (op==='list') root.innerHTML = '<h1>Мои маршруты</h1>';
         const res = await request(op,args);
         statusLine.textContent = res.error || (op==='save'?'Маршрут сохранён':'');
         if (op==='preview') {
@@ -191,6 +215,7 @@ async function run(op,args={},control) {
             const list = res.error ? button('list','Повторить') :
                 res.items.map(savedRoute).join('')||'<p>У вас пока нет маршрутов</p>'+button('new','Создать маршрут');
             root.innerHTML = '<h1>Мои маршруты</h1>'+resume+list;
+            if (!res.error && res.items.length) cityFilter(res.items);
             return;
         }
         if (op==='generate'&&!res.trip) {
@@ -208,7 +233,10 @@ async function run(op,args={},control) {
         if (op==='generate'||op==='open') day=0;
         render();
         if (res.error && op==='save' && $('[data-op=save]')) $('[data-op=save]').textContent='Повторить сохранение';
-    } catch { statusLine.textContent='Не удалось получить ответ. Проверьте соединение и повторите действие.'; }
+    } catch {
+        statusLine.textContent='Не удалось получить ответ. Проверьте соединение и повторите действие.';
+        if (op==='list') root.innerHTML = '<h1>Мои маршруты</h1>'+button('list','Повторить');
+    }
     finally {
         busy=false;
         document.querySelectorAll('button').forEach(b=>b.disabled=false);

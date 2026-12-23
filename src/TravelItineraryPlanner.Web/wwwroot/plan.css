@@ -36,3 +36,6 @@ svg g[data-op]:hover circle { fill:#138a78; }
 .split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; align-items:start; }
 #matches button,#options button { display:block; margin-top:.4rem; }
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)} body{padding:.5rem} main{padding:.8rem}}
+.city-filter { align-items:center; margin:1rem 0; }
+.city-filter label { margin:0; }
+.city-filter select { max-width:100%; min-height:44px; padding:.5rem; font:inherit; color:inherit; background:white; border:1px solid #627974; border-radius:.6rem; }
